@@ -1774,7 +1774,7 @@ class ProxyNCACore extends VGGExt {
 		assert (error.proxyGroupStack != null);
 		this.dProxyGroupListAccum = this.dProxyGroupListAccum != null ? this.dProxyGroupListAccum.accum(error.proxyGroupStack) : new ProxyGroupListAccumulator(error.proxyGroupStack);
 		
-		if (error.biasAccum != null) {
+		if (error.biasAccum != null) { //This code snippet is deprecated.
 			Error biasError = new Error(error.biasAccum); //One representative bias error.
 			Object[] params = defineOutputErrorParams(biasError, TrainingFlag.create()); //Adding training flag for back-warding.
 			
