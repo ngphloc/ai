@@ -43,7 +43,7 @@ import net.ea.ann.raster.Size;
  * @version 1.0
  *
  */
-class VGGExt extends VGG {
+public class VGGExt extends VGG {
 
 
 	/**

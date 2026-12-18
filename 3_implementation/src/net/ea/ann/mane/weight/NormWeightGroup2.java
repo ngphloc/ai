@@ -15,7 +15,7 @@ import net.ea.ann.raster.Size;
 
 /**
  * This class implement extensive group norm weight without storing norm information, developed by Yuxin Wu and Kaiming He.
- * @author Yuxin Wu, Kaiming He, developed by Loc Nguyen
+ * @author Yuxin Wu, Kaiming He, implemented by Loc Nguyen
  * @version 1.0
  *
  */

@@ -55,9 +55,8 @@ public class ProxyNCA extends RasterMatrixMLGeneral {
 		
 		this.core = createCore();
 		try {
-			if (this.core instanceof net.ea.ann.mane.beans.ProxyNCA)
-				((net.ea.ann.mane.beans.ProxyNCA)this.core).getConfig().putAll(this.config);
-			this.config.putAll(((net.ea.ann.mane.beans.ProxyNCA)this.core).getConfig());
+			this.core.getConfig().putAll(this.config);
+			this.config.putAll(this.core.getConfig());
 		} catch (Throwable e) {Util.trace(e);}
 	}
 
@@ -80,8 +79,8 @@ public class ProxyNCA extends RasterMatrixMLGeneral {
 	
 	@Override
 	public Feature.MatrixFeature featureOf(RasterRecord record) {
-		if (core == null || record == null || record.raster() == null) return null;
-		Matrix output = core.evaluate(record.raster());
+		if (this.core == null || record == null || record.raster() == null) return null;
+		Matrix output = this.core.evaluate(record.raster());
 		return output != null ? new Feature.MatrixFeature(output, record.raster()) : null;
 	}
 
@@ -95,17 +94,17 @@ public class ProxyNCA extends RasterMatrixMLGeneral {
 	
 	@Override
 	public boolean build(RasterCorpus corpus, boolean refresh) {
-		if (core == null) return false;
+		if (this.core == null) return false;
 		try {
-			core.getConfig().putAll(this.config);
+			this.core.getConfig().putAll(this.config);
 		} catch (Throwable e) {Util.trace(e);}
 		
 		if (refresh) {
 			Size middleSize = paramGetVGGMiddleSize();
-			return core.learnRaster(corpus.rasters(), middleSize, middleSize) != null;
+			return this.core.learnRaster(corpus.rasters(), middleSize, middleSize) != null;
 		}
 		else
-			return core.learnRaster(corpus.rasters()) != null;
+			return this.core.learnRaster(corpus.rasters()) != null;
 	}
 	
 	

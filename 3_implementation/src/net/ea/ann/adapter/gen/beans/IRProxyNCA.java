@@ -24,6 +24,7 @@ public class IRProxyNCA extends IRAbstract {
 	 */
 	private static final long serialVersionUID = 1L;
 
+	
 	/**
 	 * Default constructor.
 	 */
